@@ -1,0 +1,75 @@
+POST http://localhost:5000/student
+Content-Type: application/json
+
+{
+    "symbolNo": 62202148,
+    "name": "Aadikshar Bhandari",
+    "semester": 5,
+    "program": "BCA",
+    "batch": 2023,
+    "dob": "2005-05-27",
+    "tuid": "622-2023-2080-504",
+    "fatherName": "Anjan Bhandari",
+    "motherName": "Kamala Bhattarai",
+    "mobileNumber": 9849531455,
+    "address": "Bhaneshwor"
+}
+
+GET http://localhost:5000/student/BCA/2025
+
+###
+
+POST http://localhost:5000/subject
+Content-Type: application/json
+
+{
+    "subjectCode": "CAMT104",
+    "subjectName": "Mathematics I",
+    "semester": 1,
+    "creditHour": 4,
+    "program": "BCA"
+}
+
+###
+
+POST http://localhost:5000/result
+Content-Type: application/json
+
+[
+    {
+        "symbolNo": 62202148,
+        "subjectCode": "CAMT104",
+        "marks": 100
+    },
+    {
+        "symbolNo": 62202148,
+        "subjectCode": "CAEN103",
+        "marks": 100
+    }
+]
+
+###
+
+GET http://localhost:5000/result?sym=62202148
+
+###
+
+POST http://localhost:5000/user
+Content-Type: application/json
+
+{
+    "email": "bhandari.anjan@gmail.com",
+    "fullname": "Aadikshar Bhandari",
+    "passwordPlain": "Aadi777!!",
+    "type": "STUDENT"
+}
+
+###
+
+POST http://localhost:5000/login
+Content-Type: application/json
+
+{
+    "email": "bhandari.anjan@gmail.com",
+    "password": "Aadi777!!"
+}

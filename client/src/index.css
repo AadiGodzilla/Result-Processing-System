@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@layer base {
+    th,
+    td,
+    tr {
+        padding: 8px;
+        border: 1px solid black;
+        border-collapse: collapse;
+        white-space: nowrap;
+    }
+}
