@@ -1,12 +1,27 @@
+import axios from "axios";
 import { useEffect, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 
 export default function MainLayout() {
     const navigate = useNavigate();
+    const [token, setToken] = useState<string>(
+        localStorage.getItem("token") ?? "",
+    );
 
     useEffect(() => {
-        if (!localStorage.getItem("token")) navigate("/login");
-    });
+        if (token === "") navigate("/login");
+        axios
+            .get("http://localhost:5000/profile", {
+                headers: {
+                    Authorization: token,
+                },
+            })
+            .then(() => {})
+            .catch(() => {
+                localStorage.removeItem("token");
+                navigate("/login");
+            });
+    }, []);
 
     return (
         <>

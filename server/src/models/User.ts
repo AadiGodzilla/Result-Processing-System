@@ -72,14 +72,6 @@ User.init(
         },
         passwordHash: {
             type: DataTypes.STRING,
-            // validate: {
-            //     notNull: {
-            //         msg: "Hash cannot be null",
-            //     },
-            //     notEmpty: {
-            //         msg: "Hash cannot be empty",
-            //     },
-            // },
         },
         type: {
             type: DataTypes.ENUM(...Object.values(UserStatus)),

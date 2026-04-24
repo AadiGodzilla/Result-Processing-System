@@ -1,5 +1,5 @@
 import axios, { AxiosError } from "axios";
-import { useContext, useState, type SubmitEvent } from "react";
+import { useContext, useEffect, useState, type SubmitEvent } from "react";
 import type { ResponseError } from "../types/ResponseError";
 import { useNavigate } from "react-router-dom";
 import { UserContext, type UserContextType } from "../contexts/UserContext";
@@ -13,6 +13,21 @@ export default function LoginPage() {
     const [password, setPassword] = useState<string>("");
 
     const { user, setUser } = useContext<UserContextType>(UserContext);
+
+    const [token, setToken] = useState<string>(
+        localStorage.getItem("token") ?? "",
+    );
+
+    useEffect(() => {
+        if (token !== "") navigate("/");
+        axios
+            .get("http://localhost:5000/profile", {
+                headers: {
+                    Authorization: token,
+                },
+            })
+            .then(() => navigate("/"));
+    }, []);
 
     const handleSubmit = (e: SubmitEvent) => {
         e.preventDefault();
@@ -37,12 +52,9 @@ export default function LoginPage() {
                     })
                     .then((res) => {
                         setUser(res.data);
-                        alert("Login Successful");
-                        navigate("/");
-                    })
-                    .catch((err) => {
-                        alert("Unable to login user");
                     });
+                alert("Login Successful");
+                navigate("/");
             })
             .catch((err: AxiosError) => {
                 const data = err.response?.data as ResponseError;

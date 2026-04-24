@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import Accordian from "../components/Accordian";
+import axios from "axios";
 
 export default function AdminLayout() {
     const navigate = useNavigate();
@@ -9,9 +10,24 @@ export default function AdminLayout() {
         "/src/assets/admin.svg",
     );
 
+    const [token, setToken] = useState<string>(
+        localStorage.getItem("token") ?? "",
+    );
+
     useEffect(() => {
-        if (!localStorage.getItem("token")) navigate("/login");
-    });
+        if (token === "") navigate("/login");
+        axios
+            .get("http://localhost:5000/profile", {
+                headers: {
+                    Authorization: token,
+                },
+            })
+            .then(() => {})
+            .catch(() => {
+                localStorage.removeItem("token");
+                navigate("/login");
+            });
+    }, []);
 
     return (
         <>

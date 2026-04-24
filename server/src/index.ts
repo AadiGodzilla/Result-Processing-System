@@ -11,6 +11,7 @@ import Subject from "./models/Subject.js";
 import resultRouter from "./routes/ResultRouter.js";
 import "./models/User.js";
 import userRouter from "./routes/UserRouter.js";
+import User, { UserStatus } from "./models/User.js";
 
 const app: Express = express();
 
@@ -39,6 +40,18 @@ Subject.hasMany(Result, {
 });
 
 connectDB();
+
+if (
+    (await User.count()) === 0 ||
+    !(await User.findOne({ where: { type: UserStatus.SUPER } }))
+) {
+    await User.create({
+        fullname: "Admin",
+        email: "admin@admin.com",
+        passwordPlain: "admin@123",
+        type: UserStatus.SUPER,
+    });
+}
 
 app.use(studentRouter);
 app.use(subjectRouter);
